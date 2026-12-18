@@ -1,4 +1,5 @@
 {
+  "id": "./index.html",
   "name": "GlassNote",
   "short_name": "GlassNote",
   "description": "Aplicativo de notas futurista em glassmorphism estilo Notion com Glass Studio em tempo real.",
@@ -21,6 +22,22 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "GlassNote no celular"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "GlassNote no computador"
     }
   ]
 }
