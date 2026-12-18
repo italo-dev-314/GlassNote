@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlassNote</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20128%20128'%3E%3Cdefs%3E%3ClinearGradient%20id='bg'%20x1='0%25'%20y1='0%25'%20x2='100%25'%20y2='100%25'%3E%3Cstop%20offset='0%25'%20stop-color='%230b2559'%20stop-opacity='0.95'/%3E%3Cstop%20offset='55%25'%20stop-color='%23040e24'%20stop-opacity='0.98'/%3E%3Cstop%20offset='100%25'%20stop-color='%230a1e47'%20stop-opacity='0.95'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='border'%20x1='0%25'%20y1='0%25'%20x2='100%25'%20y2='100%25'%3E%3Cstop%20offset='0%25'%20stop-color='%2360a5fa'/%3E%3Cstop%20offset='35%25'%20stop-color='%2300d4ff'/%3E%3Cstop%20offset='70%25'%20stop-color='%232563eb'/%3E%3Cstop%20offset='100%25'%20stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='gnGrad'%20x1='0%25'%20y1='0%25'%20x2='100%25'%20y2='100%25'%3E%3Cstop%20offset='0%25'%20stop-color='%23bae6fd'/%3E%3Cstop%20offset='35%25'%20stop-color='%2338bdf8'/%3E%3Cstop%20offset='75%25'%20stop-color='%232563eb'/%3E%3Cstop%20offset='100%25'%20stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3CradialGradient%20id='glowTop'%20cx='50%25'%20cy='0%25'%20r='60%25'%3E%3Cstop%20offset='0%25'%20stop-color='%2338bdf8'%20stop-opacity='0.55'/%3E%3Cstop%20offset='100%25'%20stop-color='%2338bdf8'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient%20id='glowBot'%20cx='50%25'%20cy='100%25'%20r='55%25'%3E%3Cstop%20offset='0%25'%20stop-color='%232563eb'%20stop-opacity='0.6'/%3E%3Cstop%20offset='100%25'%20stop-color='%232563eb'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20x='6'%20y='6'%20width='116'%20height='116'%20rx='30'%20fill='url(%23bg)'%20stroke='url(%23border)'%20stroke-width='3.5'/%3E%3Crect%20x='6'%20y='6'%20width='116'%20height='116'%20rx='30'%20fill='url(%23glowTop)'/%3E%3Crect%20x='6'%20y='6'%20width='116'%20height='116'%20rx='30'%20fill='url(%23glowBot)'/%3E%3Cpath%20d='M72%2036%20H46%20C28%2036%2022%2048%2022%2064%20C22%2080%2028%2092%2046%2092%20H62%20V60%20H46'%20fill='none'%20stroke='url(%23gnGrad)'%20stroke-width='10'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3Cpath%20d='M46%2060%20H64%20L98%2092%20V36'%20fill='none'%20stroke='url(%23gnGrad)'%20stroke-width='10'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Accent & Theme */
+      --accent: #3b82f6;
+      --accent-rgb: 59, 130, 246;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+
+      /* Glass Base */
+      --glass-rgb: 7, 20, 43;
+      --glass-opacity: 0.62;
+      --glass-blur: 20px;
+      --border-opacity: 0.16;
+      --border-width: 1px;
+      --border-glow: 0.30;
+      --radius: 14px;
+
+      /* Per-part overrides */
+      --sidebar-opacity: 0.68;
+      --sidebar-blur: 22px;
+      --editor-opacity: 0.56;
+      --editor-blur: 18px;
+      --btn-opacity: 0.55;
+      --btn-blur: 12px;
+
+      /* Background controls */
+      --bg-blur: 0px;
+      --bg-dim: 0.28;
+      --bg-style: radial-gradient(circle at 18% 22%, rgba(59, 130, 246, 0.28), transparent 42%),
+                  radial-gradient(circle at 82% 18%, rgba(14, 165, 233, 0.22), transparent 40%),
+                  radial-gradient(circle at 50% 88%, rgba(30, 64, 175, 0.26), transparent 48%),
+                  linear-gradient(135deg, #040a18 0%, #07142b 52%, #0b1e3f 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(var(--accent-rgb), 0.35) transparent;
+    }
+
+    *::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    *::-webkit-scrollbar-thumb {
+      background: rgba(var(--accent-rgb), 0.32);
+      border-radius: 999px;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background: rgba(var(--accent-rgb), 0.6);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: #040a18;
+    }
+
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Dynamic Background Layer */
+    #app-bg {
+      position: fixed;
+      inset: -24px;
+      z-index: 0;
+      background: var(--bg-style);
+      background-size: cover;
+      background-position: center;
+      filter: blur(var(--bg-blur));
+      transition: filter 0.2s ease, background 0.3s ease;
+    }
+
+    #app-bg-dim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: rgba(0, 0, 0, var(--bg-dim));
+      pointer-events: none;
+      transition: background 0.2s ease;
+    }
+
+    /* Glass Surfaces */
+    .glass-panel {
+      background: rgba(var(--glass-rgb), var(--glass-opacity));
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: var(--border-width) solid rgba(255, 255, 255, var(--border-opacity));
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35),
+                  inset 0 1px 0 rgba(255, 255, 255, calc(var(--border-opacity) * 0.7));
+      border-radius: var(--radius);
+    }
+
+    .glass-sidebar {
+      background: rgba(var(--glass-rgb), var(--sidebar-opacity));
+      backdrop-filter: blur(var(--sidebar-blur));
+      -webkit-backdrop-filter: blur(var(--sidebar-blur));
+      border-right: var(--border-width) solid rgba(255, 255, 255, var(--border-opacity));
+      box-shadow: 4px 0 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-editor-shell {
+      background: rgba(var(--glass-rgb), var(--editor-opacity));
+      backdrop-filter: blur(var(--editor-blur));
+      -webkit-backdrop-filter: blur(var(--editor-blur));
+      border: var(--border-width) solid rgba(255, 255, 255, var(--border-opacity));
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.32),
+                  0 0 28px rgba(var(--accent-rgb), calc(var(--border-glow) * 0.14));
+      border-radius: calc(var(--radius) + 4px);
+    }
+
+    .glass-btn {
+      background: rgba(var(--glass-rgb), var(--btn-opacity));
+      backdrop-filter: blur(var(--btn-blur));
+      -webkit-backdrop-filter: blur(var(--btn-blur));
+      border: var(--border-width) solid rgba(255, 255, 255, var(--border-opacity));
+      border-radius: var(--radius);
+      color: var(--text-main);
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .glass-btn:hover {
+      border-color: rgba(var(--accent-rgb), 0.55);
+      box-shadow: 0 0 16px rgba(var(--accent-rgb), calc(var(--border-glow) * 0.65)),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .glass-btn:active {
+      transform: translateY(0);
+    }
+
+    .glass-btn-accent {
+      background: rgba(var(--accent-rgb), 0.18);
+      border: var(--border-width) solid rgba(var(--accent-rgb), 0.58);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(var(--accent-rgb), calc(var(--border-glow) * 0.55));
+    }
+
+    .glass-btn-accent:hover {
+      background: rgba(var(--accent-rgb), 0.28);
+      border-color: var(--accent);
+      box-shadow: 0 0 24px rgba(var(--accent-rgb), calc(var(--border-glow) * 0.85));
+    }
+
+    .glass-input {
+      background: rgba(0, 0, 0, 0.28);
+      border: var(--border-width) solid rgba(255, 255, 255, var(--border-opacity));
+      border-radius: calc(var(--radius) * 0.85);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .glass-input:focus {
+      border-color: rgba(var(--accent-rgb), 0.7);
+      box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.18);
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .accent-ring {
+      border-color: rgba(var(--accent-rgb), 0.65) !important;
+      box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.25);
+    }
+
+    /* Block Editor Styles */
+    .block-row {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 4px 8px;
+      margin: 2px -8px;
+      border-radius: calc(var(--radius) * 0.75);
+      transition: background 0.14s ease, border-color 0.14s ease;
+      border: 1px solid transparent;
+    }
+
+    .block-row:hover {
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .block-row.drag-over {
+      border-top: 2px solid var(--accent);
+    }
+
+    .block-controls {
+      opacity: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding-top: 3px;
+      transition: opacity 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .block-row:hover .block-controls,
+    .block-row:focus-within .block-controls {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .ctrl-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(var(--glass-rgb), 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .ctrl-icon:hover {
+      color: #fff;
+      border-color: rgba(var(--accent-rgb), 0.6);
+      background: rgba(var(--accent-rgb), 0.18);
+    }
+
+    .editable {
+      outline: none;
+      min-height: 1.5em;
+      width: 100%;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .editable:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(148, 163, 184, 0.48);
+      pointer-events: none;
+    }
+
+    .todo-checked {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].cyber-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+    }
+
+    input[type="range"].cyber-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.75);
+      border: 2px solid #0b0f17;
+    }
+
+    input[type="range"].cyber-range::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.75);
+      border: 2px solid #0b0f17;
+    }
+
+    /* Sidebar responsive drawer */
+    @media (max-width: 900px) {
+      #sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 40;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+      }
+      #sidebar.open {
+        transform: translateX(0);
+      }
+    }
+
+    /* Synthwave grid background preset helper */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(rgba(var(--accent-rgb), 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--accent-rgb), 0.12) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.35), transparent 55%),
+        linear-gradient(180deg, #070514 0%, #0b061d 60%, #14082b 100%) !important;
+      background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100% !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Dynamic Futuristic Background -->
+  <div id="app-bg"></div>
+  <div id="app-bg-dim"></div>
+
+  <!-- Main Shell -->
+  <div class="relative z-10 flex h-screen w-screen overflow-hidden">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="glass-sidebar flex h-full w-72 shrink-0 flex-col select-none transition-all duration-200">
+      <!-- Workspace Header -->
+      <div class="flex items-center justify-between gap-2 px-4 py-3.5 border-b border-white/10">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl"
+               style="box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" class="h-full w-full" aria-label="GlassNote Logo">
+              <defs>
+                <linearGradient id="gn-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0b2559" stop-opacity="0.95" />
+                  <stop offset="55%" stop-color="#040e24" stop-opacity="0.98" />
+                  <stop offset="100%" stop-color="#0a1e47" stop-opacity="0.95" />
+                </linearGradient>
+                <linearGradient id="gn-border" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#60a5fa" />
+                  <stop offset="35%" stop-color="#00d4ff" />
+                  <stop offset="70%" stop-color="#2563eb" />
+                  <stop offset="100%" stop-color="#38bdf8" />
+                </linearGradient>
+                <linearGradient id="gn-monogram" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#bae6fd" />
+                  <stop offset="35%" stop-color="#38bdf8" />
+                  <stop offset="75%" stop-color="#2563eb" />
+                  <stop offset="100%" stop-color="#1d4ed8" />
+                </linearGradient>
+                <radialGradient id="gn-glow-top" cx="50%" cy="0%" r="60%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="gn-glow-bot" cx="50%" cy="100%" r="55%">
+                  <stop offset="0%" stop-color="#2563eb" stop-opacity="0.6" />
+                  <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
+                </radialGradient>
+                <filter id="gn-shadow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#38bdf8" flood-opacity="0.85" />
+                </filter>
+              </defs>
+              <!-- Squircle de vidro escuro -->
+              <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#gn-bg)" stroke="url(#gn-border)" stroke-width="3.5" />
+              <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#gn-glow-top)" />
+              <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#gn-glow-bot)" />
+              <!-- Monograma GN estilizado -->
+              <g filter="url(#gn-shadow)">
+                <path d="M72 36 H46 C28 36 22 48 22 64 C22 80 28 92 46 92 H62 V60 H46"
+                      fill="none" stroke="url(#gn-monogram)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M46 60 H64 L98 92 V36"
+                      fill="none" stroke="url(#gn-monogram)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="truncate text-sm font-bold tracking-tight">GlassNote</div>
+            <div class="truncate text-[10px] font-mono uppercase tracking-wider text-slate-400">Workspace Pessoal</div>
+          </div>
+        </div>
+        <button id="btn-collapse-sidebar" class="glass-btn px-2 py-1 text-xs" title="Recolher barra lateral">◀</button>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="p-3 space-y-2">
+        <button id="btn-open-search" class="glass-btn flex w-full items-center justify-between px-3 py-2 text-xs text-slate-300">
+          <span class="flex items-center gap-2"><span>🔍</span> Busca rápida...</span>
+          <kbd class="rounded border border-white/15 bg-black/30 px-1.5 py-0.5 font-mono text-[10px]">Ctrl+K</kbd>
+        </button>
+        <button id="btn-open-studio-side" class="glass-btn glass-btn-accent flex w-full items-center justify-center gap-2 px-3 py-2 text-xs font-semibold">
+          <span>🎛️</span> Personalizar Vidro
+        </button>
+      </div>
+
+      <!-- Lists Scroll Area -->
+      <div class="flex-1 overflow-y-auto px-2.5 pb-4 space-y-4">
+        <!-- Favorites -->
+        <div id="favorites-section" class="hidden">
+          <div class="px-2 pb-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Favoritos</div>
+          <div id="favorites-list" class="space-y-0.5"></div>
+        </div>
+
+        <!-- Pages Tree -->
+        <div>
+          <div class="flex items-center justify-between px-2 pb-1">
+            <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Páginas</span>
+            <button id="btn-new-page" class="ctrl-icon" title="Nova página">+</button>
+          </div>
+          <div id="pages-tree" class="space-y-0.5"></div>
+        </div>
+
+        <!-- Trash Trigger -->
+        <div class="pt-2 border-t border-white/10">
+          <button id="btn-open-trash" class="glass-btn flex w-full items-center justify-between px-3 py-2 text-xs text-slate-300">
+            <span class="flex items-center gap-2"><span>🗑️</span> Lixeira</span>
+            <span id="trash-count" class="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px]">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="px-4 py-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+        <span class="flex items-center gap-1.5">
+          <span class="inline-block h-2 w-2 rounded-full" style="background: var(--accent); box-shadow: 0 0 8px var(--accent);"></span>
+          Salvo localmente
+        </span>
+        <span class="font-mono text-[10px]" id="sidebar-stats">0 pág.</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex flex-1 flex-col min-w-0 h-full overflow-hidden">
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-white/10 glass-panel rounded-none border-x-0 border-t-0 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="btn-expand-sidebar" class="glass-btn px-2.5 py-1.5 text-xs hidden" title="Mostrar barra lateral">☰</button>
+          <div id="breadcrumb" class="flex items-center gap-1.5 text-xs text-slate-300 truncate"></div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="editor-metrics" class="hidden md:inline-block rounded-full border border-white/10 bg-black/25 px-2.5 py-1 font-mono text-[10px] text-slate-400">0 palavras • 0 blocos</span>
+          <button id="btn-toggle-fav" class="glass-btn px-2.5 py-1.5 text-xs" title="Favoritar página">☆</button>
+          <div class="relative">
+            <button id="btn-export-menu" class="glass-btn px-2.5 py-1.5 text-xs">⬇ Exportar</button>
+            <div id="export-dropdown" class="glass-panel absolute right-0 mt-2 hidden w-44 p-1.5 z-50">
+              <button data-export="md" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs hover:bg-white/10 text-left">📝 Markdown (.md)</button>
+              <button data-export="json" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs hover:bg-white/10 text-left">🧩 Dados (.json)</button>
+            </div>
+          </div>
+          <button id="btn-open-studio-top" class="glass-btn glass-btn-accent px-3 py-1.5 text-xs font-semibold">🎛️ Glass Studio</button>
+        </div>
+      </header>
+
+      <!-- Scrollable Editor Workspace -->
+      <div class="flex-1 overflow-y-auto px-3 py-4 sm:px-6 sm:py-6">
+        <div id="editor-container" class="glass-editor-shell mx-auto max-w-4xl overflow-hidden transition-all duration-200">
+          <!-- Page Cover -->
+          <div id="page-cover" class="relative h-40 w-full transition-all duration-300 group">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"></div>
+            <div class="absolute bottom-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <button id="btn-change-cover" class="glass-btn px-2.5 py-1 text-xs">🎨 Trocar capa</button>
+              <button id="btn-toggle-cover" class="glass-btn px-2.5 py-1 text-xs">👁️ Ocultar</button>
+            </div>
+          </div>
+
+          <!-- Editor Body -->
+          <div class="px-5 pb-12 pt-5 sm:px-10">
+            <!-- Inline Formatting Toolbar -->
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button id="btn-emoji-picker" class="glass-btn flex h-14 w-14 items-center justify-center text-3xl" title="Alterar ícone">🧠</button>
+                <button id="btn-show-cover-if-hidden" class="glass-btn hidden px-2.5 py-1 text-xs">➕ Mostrar capa</button>
+              </div>
+              <div class="flex items-center gap-1 rounded-xl border border-white/10 bg-black/25 p-1">
+                <button data-cmd="bold" class="ctrl-icon font-bold" title="Negrito (Ctrl+B)">B</button>
+                <button data-cmd="italic" class="ctrl-icon italic" title="Itálico (Ctrl+I)">I</button>
+                <button data-cmd="underline" class="ctrl-icon underline" title="Sublinhado (Ctrl+U)">U</button>
+                <button id="btn-inline-code" class="ctrl-icon font-mono" title="Código inline">&lt;/&gt;</button>
+              </div>
+            </div>
+
+            <!-- Page Title -->
+            <input id="page-title-input" type="text" placeholder="Título sem nome..."
+                   class="w-full bg-transparent text-3xl sm:text-4xl font-extrabold tracking-tight text-white outline-none placeholder:text-slate-500" />
+            <div class="mt-1.5 mb-6 flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-400">
+              <span id="page-updated">Atualizado agora</span>
+              <span>•</span>
+              <span>Digite <kbd class="rounded border border-white/15 bg-black/30 px-1">/</kbd> para inserir blocos</span>
+            </div>
+
+            <!-- Blocks Container -->
+            <div id="blocks-container" class="space-y-1"></div>
+
+            <!-- Add Block Footer Button -->
+            <div class="mt-6 flex items-center gap-2">
+              <button id="btn-add-block-bottom" class="glass-btn px-3.5 py-2 text-xs text-slate-300">
+                + Adicionar bloco
+              </button>
+              <button id="btn-add-kanban-bottom" class="glass-btn px-3.5 py-2 text-xs text-slate-300">
+                + Quadro Kanban
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Slash Command Menu -->
+  <div id="slash-menu" class="glass-panel fixed hidden w-64 max-h-80 overflow-y-auto p-1.5 z-50">
+    <div class="px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Inserir bloco</div>
+    <div id="slash-items" class="space-y-0.5"></div>
+  </div>
+
+  <!-- Emoji Picker Popover -->
+  <div id="emoji-popover" class="glass-panel fixed hidden w-64 p-3 z-50">
+    <div class="mb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Escolha um ícone</div>
+    <div id="emoji-grid" class="grid grid-cols-6 gap-1.5 text-xl"></div>
+  </div>
+
+  <!-- Cover Picker Modal -->
+  <div id="cover-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="glass-panel w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold">🎨 Personalizar Capa da Página</h3>
+        <button id="btn-close-cover" class="ctrl-icon">✕</button>
+      </div>
+      <div id="cover-presets" class="grid grid-cols-2 gap-2.5"></div>
+      <div class="space-y-1.5">
+        <label class="text-[11px] text-slate-300">Ou cole uma URL de imagem:</label>
+        <div class="flex gap-2">
+          <input id="cover-url-input" type="url" placeholder="https://..." class="glass-input flex-1 px-3 py-1.5 text-xs" />
+          <button id="btn-apply-cover-url" class="glass-btn glass-btn-accent px-3 py-1.5 text-xs">Aplicar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Search Modal -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center bg-black/60 backdrop-blur-sm pt-20 p-4">
+    <div class="glass-panel w-full max-w-lg overflow-hidden">
+      <div class="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+        <span>🔍</span>
+        <input id="search-input" type="text" placeholder="Buscar páginas ou conteúdo..." class="w-full bg-transparent text-sm outline-none placeholder:text-slate-400" />
+        <button id="btn-close-search" class="ctrl-icon">✕</button>
+      </div>
+      <div id="search-results" class="max-h-72 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- Trash Modal -->
+  <div id="trash-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="glass-panel w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold">🗑️ Lixeira</h3>
+        <button id="btn-close-trash" class="ctrl-icon">✕</button>
+      </div>
+      <div id="trash-list" class="max-h-64 overflow-y-auto space-y-2"></div>
+      <div class="flex justify-end">
+        <button id="btn-empty-trash" class="glass-btn px-3 py-1.5 text-xs text-rose-300 border-rose-400/30">Esvaziar lixeira</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glass Studio Drawer -->
+  <div id="studio-backdrop" class="fixed inset-0 z-40 hidden bg-black/40 backdrop-blur-[2px]"></div>
+  <aside id="glass-studio" class="glass-panel fixed right-0 top-0 bottom-0 z-50 w-full max-w-sm rounded-none rounded-l-2xl flex flex-col translate-x-full transition-transform duration-300">
+    <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
+      <div>
+        <h2 class="text-sm font-bold tracking-tight flex items-center gap-2">
+          <span class="accent-text">◆</span> Glass Studio
+        </h2>
+        <p class="text-[11px] text-slate-400">Personalização visual em tempo real</p>
+      </div>
+      <button id="btn-close-studio" class="glass-btn px-2.5 py-1 text-xs">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-6 text-xs">
+      <!-- Presets -->
+      <section class="space-y-2">
+        <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Presets de 1 Clique</div>
+        <div class="grid grid-cols-2 gap-2" id="studio-presets"></div>
+      </section>
+
+      <!-- Accent Color -->
+      <section class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Cor de Destaque (Accent)</span>
+          <input id="ctrl-accent-picker" type="color" class="h-6 w-8 cursor-pointer rounded bg-transparent border-0" />
+        </div>
+        <div class="flex flex-wrap gap-2" id="accent-swatches"></div>
+      </section>
+
+      <!-- Background -->
+      <section class="space-y-3 border-t border-white/10 pt-4">
+        <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Fundo da Aplicação</div>
+        <div class="grid grid-cols-2 gap-2" id="bg-presets"></div>
+        <div class="flex items-center justify-between gap-2">
+          <label class="text-slate-300">Cor sólida:</label>
+          <input id="ctrl-bg-solid" type="color" class="h-6 w-10 cursor-pointer rounded bg-transparent border-0" />
+        </div>
+        <div class="space-y-1">
+          <label class="text-slate-300">URL de imagem de fundo:</label>
+          <div class="flex gap-2">
+            <input id="ctrl-bg-url" type="url" placeholder="https://..." class="glass-input flex-1 px-2.5 py-1.5 text-xs" />
+            <button id="btn-apply-bg-url" class="glass-btn px-2.5 py-1.5 text-xs">OK</button>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between"><span>Desfoque do fundo</span><span id="val-bg-blur" class="font-mono accent-text">0px</span></div>
+          <input id="ctrl-bg-blur" type="range" min="0" max="24" step="1" class="cyber-range" />
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between"><span>Escurecimento do fundo</span><span id="val-bg-dim" class="font-mono accent-text">35%</span></div>
+          <input id="ctrl-bg-dim" type="range" min="0" max="85" step="1" class="cyber-range" />
+        </div>
+      </section>
+
+      <!-- Glass Surface Global -->
+      <section class="space-y-3 border-t border-white/10 pt-4">
+        <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Superfícies de Vidro (Geral)</div>
+        <div class="flex items-center justify-between gap-2">
+          <label class="text-slate-300">Cor / Tint do vidro:</label>
+          <input id="ctrl-glass-tint" type="color" class="h-6 w-10 cursor-pointer rounded bg-transparent border-0" />
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="tint-swatches"></div>
+        <div class="space-y-1">
+          <div class="flex justify-between"><span>Opacidade (Fosco)</span><span id="val-glass-opacity" class="font-mono accent-text">58%</span></div>
+          <input id="ctrl-glass-opacity" type="range" min="5" max="95" step="1" class="cyber-range" />
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between"><span>Desfoque do Vidro (Blur)</span><span id="val-glass-blur" class="font-mono accent-text">18px</span></div>
+          <input id="ctrl-glass-blur" type="range" min="0" max="40" step="1" class="cyber-range" />
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between"><span>Opacidade da Borda</span><span id="val-border-opacity" class="font-mono accent-text">16%</span></div>
+          <input id="ctrl-border-opacity" type="range" min="0" max="80" step="1" class="cyber-range" />
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between"><span>Brilho Neon da Borda</span><span id="val-border-glow" class="font-mono accent-text">25%</span></div>
+          <input id="ctrl-border-glow" type="range" min="0" max="100" step="1" class="cyber-range" />
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between"><span>Arredondamento (Radius)</span><span id="val-radius" class="font-mono accent-text">14px</span></div>
+          <input id="ctrl-radius" type="range" min="0" max="28" step="1" class="cyber-range" />
+        </div>
+      </section>
+
+      <!-- Per-Part Overrides -->
+      <section class="space-y-3 border-t border-white/10 pt-4">
+        <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-400">Ajustes por Parte</div>
+        <div class="space-y-1">
+          <div class="flex justify-between"><span>Opacidade Barra Lateral</span><span id="val-sidebar-opacity" class="font-mono accent-text">65%</span></div>
+          <input id="ctrl-sidebar-opacity" type="range" min="5" max="95" step="1" class="cyber-range" />
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between"><span>Opacidade Editor Principal</span><span id="val-editor-opacity" class="font-mono accent-text">52%</span></div>
+          <input id="ctrl-editor-opacity" type="range" min="5" max="95" step="1" class="cyber-range" />
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between"><span>Opacidade Botões/Menus</span><span id="val-btn-opacity" class="font-mono accent-text">55%</span></div>
+          <input id="ctrl-btn-opacity" type="range" min="5" max="95" step="1" class="cyber-range" />
+        </div>
+      </section>
+    </div>
+
+    <div class="border-t border-white/10 p-4 flex items-center justify-between gap-2">
+      <button id="btn-reset-theme" class="glass-btn flex-1 py-2 text-xs">↺ Resetar Padrão</button>
+      <button id="btn-done-studio" class="glass-btn glass-btn-accent flex-1 py-2 text-xs font-semibold">Concluir</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="glass-panel fixed bottom-5 right-5 z-[60] hidden px-4 py-2.5 text-xs font-medium shadow-2xl"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'glassnote_data_v1';
+      const THEME_KEY = 'glassnote_theme_v1';
+
+      const uid = () => 'id_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+
+      const hexToRgb = (hex) => {
+        const clean = hex.replace('#', '');
+        const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+        const num = parseInt(full, 16);
+        return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+      };
+
+      const COVER_PRESETS = [
+        { name: 'Aurora Cyber', css: 'linear-gradient(120deg, #00ff9d44, #00d4ff55, #a855f755), #090d16' },
+        { name: 'Matrix Pulse', css: 'radial-gradient(circle at 25% 50%, #00ff9d66, transparent 55%), linear-gradient(135deg, #04120c, #071f17)' },
+        { name: 'Neon Synth', css: 'linear-gradient(135deg, #ff00cc55, #333399aa, #00d4ff44)' },
+        { name: 'Solar Electric', css: 'linear-gradient(135deg, #facc1566, #f9731655, #0f172a)' },
+        { name: 'Deep Space', css: 'radial-gradient(circle at 70% 30%, #3b82f655, transparent 50%), linear-gradient(160deg, #020617, #0f172a)' },
+        { name: 'Carbon Minimal', css: 'linear-gradient(135deg, #1e293b, #0f172a)' }
+      ];
+
+      const BG_PRESETS = [
+        { id: 'deepblue', name: 'Azul Escuro', css: 'radial-gradient(circle at 18% 22%, rgba(59,130,246,0.28), transparent 42%), radial-gradient(circle at 82% 18%, rgba(14,165,233,0.22), transparent 40%), radial-gradient(circle at 50% 88%, rgba(30,64,175,0.26), transparent 48%), linear-gradient(135deg, #040a18 0%, #07142b 52%, #0b1e3f 100%)', grid: false },
+        { id: 'aurora', name: 'Aurora Cyber', css: 'radial-gradient(circle at 15% 20%, rgba(0,255,157,0.22), transparent 38%), radial-gradient(circle at 85% 18%, rgba(0,212,255,0.22), transparent 40%), radial-gradient(circle at 50% 85%, rgba(168,85,247,0.20), transparent 45%), linear-gradient(135deg, #05070c 0%, #090d16 50%, #05060b 100%)', grid: false },
+        { id: 'matrix', name: 'Negro & Neon', css: 'radial-gradient(circle at 20% 25%, rgba(0,255,157,0.24), transparent 42%), radial-gradient(circle at 80% 75%, rgba(16,185,129,0.18), transparent 40%), linear-gradient(180deg, #020504, #040a08)', grid: false },
+        { id: 'space', name: 'Espaço Profundo', css: 'radial-gradient(circle at 50% 10%, rgba(56,189,248,0.2), transparent 45%), radial-gradient(circle at 15% 80%, rgba(99,102,241,0.22), transparent 42%), linear-gradient(160deg, #020617, #060b1c)', grid: false },
+        { id: 'synth', name: 'Grade Synthwave', css: '', grid: true },
+        { id: 'minimal', name: 'Minimal Escuro', css: 'linear-gradient(135deg, #090b10 0%, #0f131b 100%)', grid: false }
+      ];
+
+      const DEFAULT_THEME = {
+        accent: '#3b82f6',
+        glassTint: '#07142b',
+        glassOpacity: 62,
+        glassBlur: 20,
+        borderOpacity: 16,
+        borderGlow: 30,
+        radius: 14,
+        sidebarOpacity: 68,
+        editorOpacity: 56,
+        btnOpacity: 55,
+        bgBlur: 0,
+        bgDim: 28,
+        bgMode: 'preset',
+        bgPreset: 'deepblue',
+        bgSolid: '#040a18',
+        bgUrl: ''
+      };
+
+      const THEME_PRESETS = {
+        'Azul Escuro': { ...DEFAULT_THEME },
+        'Glass Frost': { ...DEFAULT_THEME, accent: '#60a5fa', glassTint: '#1e293b', glassOpacity: 32, glassBlur: 28, borderOpacity: 28, borderGlow: 35, sidebarOpacity: 40, editorOpacity: 28, btnOpacity: 38 },
+        'Cyber Dark': { ...DEFAULT_THEME, accent: '#00ff9d', glassTint: '#0e121c', glassOpacity: 58, glassBlur: 18, bgPreset: 'aurora', bgMode: 'preset' },
+        'Matrix Green': { ...DEFAULT_THEME, accent: '#00ff9d', glassTint: '#03120c', glassOpacity: 62, glassBlur: 16, borderOpacity: 24, borderGlow: 60, bgPreset: 'matrix', bgMode: 'preset', radius: 6 },
+        'Ultra Clear': { ...DEFAULT_THEME, accent: '#a855f7', glassTint: '#0f172a', glassOpacity: 18, glassBlur: 10, borderOpacity: 20, borderGlow: 40, sidebarOpacity: 22, editorOpacity: 16, btnOpacity: 25, bgPreset: 'synth', bgMode: 'preset' }
+      };
+
+      const BLOCK_TYPES = [
+        { type: 'text', label: 'Parágrafo', icon: '¶', desc: 'Texto simples' },
+        { type: 'h1', label: 'Título 1', icon: 'H1', desc: 'Cabeçalho grande' },
+        { type: 'h2', label: 'Título 2', icon: 'H2', desc: 'Cabeçalho médio' },
+        { type: 'h3', label: 'Título 3', icon: 'H3', desc: 'Subtítulo' },
+        { type: 'bullet', label: 'Lista com marcador', icon: '•', desc: 'Item com ponto' },
+        { type: 'numbered', label: 'Lista numerada', icon: '1.', desc: 'Item sequencial' },
+        { type: 'todo', label: 'Tarefa (To-do)', icon: '☑', desc: 'Checklist interativo' },
+        { type: 'callout', label: 'Callout / Destaque', icon: '⚡', desc: 'Caixa em vidro' },
+        { type: 'quote', label: 'Citação', icon: '❝', desc: 'Bloco de citação' },
+        { type: 'code', label: 'Código / Terminal', icon: '>_', desc: 'Bloco monoespaçado' },
+        { type: 'toggle', label: 'Recolhível (Toggle)', icon: '▸', desc: 'Seção expansível' },
+        { type: 'divider', label: 'Divisor', icon: '―', desc: 'Linha horizontal' },
+        { type: 'kanban', label: 'Quadro Kanban', icon: '▦', desc: 'A Fazer / Progresso / Concluído' }
+      ];
+
+      const EMOJIS = ['🧠', '⚡', '🚀', '💻', '📚', '🎯', '🔥', '🧬', '🛠️', '✨', '📊', '🏋️', '🎨', '🌌', '📝', '🔒', '💡', '🎮'];
+
+      function createInitialData() {
+        const now = new Date().toISOString();
+        const welcomeId = uid();
+        const studyId = uid();
+        const routineId = uid();
+        return {
+          activePageId: welcomeId,
+          pages: [
+            {
+              id: welcomeId,
+              parentId: null,
+              title: 'Boas-vindas ao GlassNote',
+              icon: '💠',
+              favorite: true,
+              deleted: false,
+              showCover: true,
+              cover: COVER_PRESETS[4].css,
+              updatedAt: now,
+              blocks: [
+                { id: uid(), type: 'callout', content: 'Seu espaço de notas em vidro fosco. Tudo é salvo automaticamente no navegador.' },
+                { id: uid(), type: 'h2', content: 'Comandos rápidos' },
+                { id: uid(), type: 'bullet', content: 'Digite / em qualquer linha para abrir o menu de blocos (títulos, listas, toggle, Kanban, código, etc.).' },
+                { id: uid(), type: 'bullet', content: 'Pressione Ctrl+K para buscar qualquer página ou nota rapidamente.' },
+                { id: uid(), type: 'bullet', content: 'Pressione Enter para criar um novo bloco ou Backspace em um bloco vazio para remover.' },
+                { id: uid(), type: 'bullet', content: 'Arraste os blocos ou use as setas ao passar o mouse para reordenar.' },
+                { id: uid(), type: 'h2', content: 'Dicas para adicionar funções' },
+                { id: uid(), type: 'todo', content: 'Clique em "+" na barra lateral para criar páginas ou subpáginas.', checked: false },
+                { id: uid(), type: 'todo', content: 'Abra o "Glass Studio" para ajustar cor, opacidade do vidro, desfoque e fundo.', checked: false },
+                { id: uid(), type: 'todo', content: 'Use "Exportar" no topo para baixar sua nota em Markdown (.md) ou JSON.', checked: false }
+              ]
+            },
+            {
+              id: studyId,
+              parentId: null,
+              title: 'Faculdade & Estudos',
+              icon: '📚',
+              favorite: true,
+              deleted: false,
+              showCover: true,
+              cover: COVER_PRESETS[4].css,
+              updatedAt: now,
+              blocks: [
+                { id: uid(), type: 'h2', content: 'Checklist da Semana' },
+                { id: uid(), type: 'todo', content: 'Revisar algoritmos e estruturas de dados', checked: true },
+                { id: uid(), type: 'todo', content: 'Finalizar resumo de cálculo', checked: false },
+                { id: uid(), type: 'callout', content: 'Lembrete: fazer pausas de 10 minutos a cada 50 minutos de estudo focado.' },
+                { id: uid(), type: 'toggle', content: 'Resumo rápido da aula', open: true, details: 'Anote aqui os pontos principais, fórmulas e dúvidas para revisar antes da prova.' },
+                { id: uid(), type: 'quote', content: 'A consistência supera a intensidade quando se constrói conhecimento sólido.' }
+              ]
+            },
+            {
+              id: routineId,
+              parentId: null,
+              title: 'Treino & Rotina',
+              icon: '🏋️',
+              favorite: false,
+              deleted: false,
+              showCover: true,
+              cover: COVER_PRESETS[1].css,
+              updatedAt: now,
+              blocks: [
+                { id: uid(), type: 'h2', content: 'Quadro de Metas' },
+                {
+                  id: uid(),
+                  type: 'kanban',
+                  columns: {
+                    todo: [
+                      { id: uid(), text: 'Beber 3L de água hoje' },
+                      { id: uid(), text: 'Organizar horários da semana' }
+                    ],
+                    doing: [
+                      { id: uid(), text: 'Treino A - Peito & Tríceps' }
+                    ],
+                    done: [
+                      { id: uid(), text: 'Leitura de 20 páginas' }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        };
+      }
+
+      let state = loadState();
+      let theme = loadTheme();
+      let slashTargetBlockId = null;
+      let draggedBlockId = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.pages) && parsed.pages.length > 0) return parsed;
+          }
+        } catch (e) { /* fallback */ }
+        return createInitialData();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) { /* ignore quota */ }
+      }
+
+      function loadTheme() {
+        try {
+          const raw = localStorage.getItem(THEME_KEY);
+          if (raw) return { ...DEFAULT_THEME, ...JSON.parse(raw) };
+        } catch (e) { /* fallback */ }
+        return { ...DEFAULT_THEME };
+      }
+
+      function saveTheme() {
+        try {
+          localStorage.setItem(THEME_KEY, JSON.stringify(theme));
+        } catch (e) { /* ignore */ }
+      }
+
+      function applyTheme() {
+        const root = document.documentElement;
+        root.style.setProperty('--accent', theme.accent);
+        root.style.setProperty('--accent-rgb', hexToRgb(theme.accent));
+        root.style.setProperty('--glass-rgb', hexToRgb(theme.glassTint));
+        root.style.setProperty('--glass-opacity', (theme.glassOpacity / 100).toFixed(2));
+        root.style.setProperty('--glass-blur', theme.glassBlur + 'px');
+        root.style.setProperty('--border-opacity', (theme.borderOpacity / 100).toFixed(2));
+        root.style.setProperty('--border-glow', (theme.borderGlow / 100).toFixed(2));
+        root.style.setProperty('--radius', theme.radius + 'px');
+        root.style.setProperty('--sidebar-opacity', (theme.sidebarOpacity / 100).toFixed(2));
+        root.style.setProperty('--sidebar-blur', theme.glassBlur + 'px');
+        root.style.setProperty('--editor-opacity', (theme.editorOpacity / 100).toFixed(2));
+        root.style.setProperty('--editor-blur', theme.glassBlur + 'px');
+        root.style.setProperty('--btn-opacity', (theme.btnOpacity / 100).toFixed(2));
+        root.style.setProperty('--btn-blur', Math.max(4, Math.round(theme.glassBlur * 0.7)) + 'px');
+        root.style.setProperty('--bg-blur', theme.bgBlur + 'px');
+        root.style.setProperty('--bg-dim', (theme.bgDim / 100).toFixed(2));
+
+        const bgEl = document.getElementById('app-bg');
+        bgEl.classList.remove('bg-grid-pattern');
+        if (theme.bgMode === 'solid') {
+          root.style.setProperty('--bg-style', theme.bgSolid);
+        } else if (theme.bgMode === 'url' && theme.bgUrl) {
+          root.style.setProperty('--bg-style', `url("${theme.bgUrl}") center/cover no-repeat`);
+        } else {
+          const preset = BG_PRESETS.find(p => p.id === theme.bgPreset) || BG_PRESETS[0];
+          if (preset.grid) {
+            bgEl.classList.add('bg-grid-pattern');
+          } else {
+            root.style.setProperty('--bg-style', preset.css);
+          }
+        }
+        syncStudioInputs();
+        saveTheme();
+      }
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      function getActivePage() {
+        let p = state.pages.find(x => x.id === state.activePageId && !x.deleted);
+        if (!p) {
+          p = state.pages.find(x => !x.deleted);
+          if (p) state.activePageId = p.id;
+        }
+        return p;
+      }
+
+      function touchPage(page) {
+        page.updatedAt = new Date().toISOString();
+        saveState();
+      }
+
+      function renderAll() {
+        renderSidebar();
+        renderEditor();
+      }
+
+      function renderSidebar() {
+        const activePages = state.pages.filter(p => !p.deleted);
+        const trashedPages = state.pages.filter(p => p.deleted);
+        document.getElementById('trash-count').textContent = trashedPages.length;
+        document.getElementById('sidebar-stats').textContent = `${activePages.length} pág.`;
+
+        // Favorites
+        const favs = activePages.filter(p => p.favorite);
+        const favSec = document.getElementById('favorites-section');
+        const favList = document.getElementById('favorites-list');
+        favList.innerHTML = '';
+        if (favs.length > 0) {
+          favSec.classList.remove('hidden');
+          favs.forEach(p => favList.appendChild(createSidebarItem(p, 0, true)));
+        } else {
+          favSec.classList.add('hidden');
+        }
+
+        // Hierarchical tree
+        const tree = document.getElementById('pages-tree');
+        tree.innerHTML = '';
+        const buildTree = (parentId, depth) => {
+          activePages.filter(p => p.parentId === parentId).forEach(p => {
+            tree.appendChild(createSidebarItem(p, depth, false));
+            buildTree(p.id, depth + 1);
+          });
+        };
+        buildTree(null, 0);
+      }
+
+      function createSidebarItem(page, depth, isFavSection) {
+        const row = document.createElement('div');
+        const isActive = page.id === state.activePageId;
+        row.className = `group flex items-center justify-between gap-1 rounded-lg px-2 py-1.5 text-xs cursor-pointer transition-all ${isActive ? 'bg-white/12 text-white border border-white/15 accent-ring' : 'text-slate-300 hover:bg-white/6 border border-transparent'}`;
+        row.style.paddingLeft = `${8 + depth * 14}px`;
+
+        const left = document.createElement('div');
+        left.className = 'flex items-center gap-2 min-w-0 flex-1';
+        left.innerHTML = `<span class="shrink-0">${page.icon || '📄'}</span><span class="truncate">${escapeHtml(page.title || 'Sem título')}</span>`;
+        left.onclick = () => {
+          state.activePageId = page.id;
+          saveState();
+          renderAll();
+          document.getElementById('sidebar').classList.remove('open');
+        };
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0';
+
+        if (!isFavSection) {
+          const addSub = document.createElement('button');
+          addSub.className = 'ctrl-icon !w-5 !h-5 text-[10px]';
+          addSub.textContent = '+';
+          addSub.title = 'Nova subpágina';
+          addSub.onclick = (e) => { e.stopPropagation(); createPage(page.id); };
+          actions.appendChild(addSub);
+        }
+
+        const dup = document.createElement('button');
+        dup.className = 'ctrl-icon !w-5 !h-5 text-[10px]';
+        dup.textContent = '⧉';
+        dup.title = 'Duplicar';
+        dup.onclick = (e) => { e.stopPropagation(); duplicatePage(page.id); };
+
+        const del = document.createElement('button');
+        del.className = 'ctrl-icon !w-5 !h-5 text-[10px]';
+        del.textContent = '×';
+        del.title = 'Mover para lixeira';
+        del.onclick = (e) => { e.stopPropagation(); deletePage(page.id); };
+
+        actions.appendChild(dup);
+        actions.appendChild(del);
+        row.appendChild(left);
+        row.appendChild(actions);
+        return row;
+      }
+
+      function createPage(parentId = null) {
+        const newPage = {
+          id: uid(),
+          parentId,
+          title: 'Nova Página',
+          icon: '📄',
+          favorite: false,
+          deleted: false,
+          showCover: true,
+          cover: COVER_PRESETS[Math.floor(Math.random() * COVER_PRESETS.length)].css,
+          updatedAt: new Date().toISOString(),
+          blocks: [{ id: uid(), type: 'text', content: '' }]
+        };
+        state.pages.push(newPage);
+        state.activePageId = newPage.id;
+        saveState();
+        renderAll();
+        toast('Página criada!');
+      }
+
+      function duplicatePage(id) {
+        const src = state.pages.find(p => p.id === id);
+        if (!src) return;
+        const copy = JSON.parse(JSON.stringify(src));
+        copy.id = uid();
+        copy.title = `${src.title} (Cópia)`;
+        copy.blocks = copy.blocks.map(b => ({ ...b, id: uid() }));
+        copy.updatedAt = new Date().toISOString();
+        state.pages.push(copy);
+        state.activePageId = copy.id;
+        saveState();
+        renderAll();
+        toast('Página duplicada!');
+      }
+
+      function deletePage(id) {
+        const active = state.pages.filter(p => !p.deleted);
+        if (active.length <= 1) {
+          toast('Você precisa manter pelo menos 1 página ativa.');
+          return;
+        }
+        const p = state.pages.find(x => x.id === id);
+        if (!p) return;
+        p.deleted = true;
+        if (state.activePageId === id) {
+          const next = state.pages.find(x => !x.deleted);
+          state.activePageId = next ? next.id : null;
+        }
+        saveState();
+        renderAll();
+        toast('Movida para a lixeira.');
+      }
+
+      function renderEditor() {
+        const page = getActivePage();
+        if (!page) return;
+
+        // Breadcrumb
+        document.getElementById('breadcrumb').innerHTML = `<span>${page.icon || '📄'}</span><span class="font-medium text-white truncate">${escapeHtml(page.title || 'Sem título')}</span>`;
+        document.getElementById('btn-toggle-fav').textContent = page.favorite ? '★' : '☆';
+        document.getElementById('btn-toggle-fav').style.color = page.favorite ? 'var(--accent)' : '';
+
+        // Cover
+        const coverEl = document.getElementById('page-cover');
+        const showCoverBtn = document.getElementById('btn-show-cover-if-hidden');
+        if (page.showCover) {
+          coverEl.classList.remove('hidden');
+          coverEl.style.background = page.cover || COVER_PRESETS[0].css;
+          coverEl.style.backgroundSize = 'cover';
+          coverEl.style.backgroundPosition = 'center';
+          showCoverBtn.classList.add('hidden');
+        } else {
+          coverEl.classList.add('hidden');
+          showCoverBtn.classList.remove('hidden');
+        }
+
+        // Title & Icon
+        document.getElementById('btn-emoji-picker').textContent = page.icon || '📄';
+        const titleInput = document.getElementById('page-title-input');
+        if (document.activeElement !== titleInput) titleInput.value = page.title;
+        document.getElementById('page-updated').textContent = 'Editado: ' + new Date(page.updatedAt).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+
+        // Blocks
+        const container = document.getElementById('blocks-container');
+        container.innerHTML = '';
+        let numberCounter = 0;
+
+        page.blocks.forEach((block, idx) => {
+          if (block.type === 'numbered') numberCounter++;
+          else numberCounter = 0;
+          container.appendChild(createBlockElement(page, block, idx, numberCounter));
+        });
+
+        updateMetrics(page);
+      }
+
+      function updateMetrics(page) {
+        let words = (page.title || '').trim().split(/\s+/).filter(Boolean).length;
+        page.blocks.forEach(b => {
+          if (b.content) words += b.content.trim().split(/\s+/).filter(Boolean).length;
+          if (b.details) words += b.details.trim().split(/\s+/).filter(Boolean).length;
+        });
+        document.getElementById('editor-metrics').textContent = `${words} palavras • ${page.blocks.length} blocos`;
+      }
+
+      function createBlockElement(page, block, idx, numIndex) {
+        const row = document.createElement('div');
+        row.className = 'block-row';
+        row.dataset.blockId = block.id;
+        row.draggable = true;
+
+        row.addEventListener('dragstart', () => { draggedBlockId = block.id; row.style.opacity = '0.45'; });
+        row.addEventListener('dragend', () => { draggedBlockId = null; row.style.opacity = '1'; document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over')); });
+        row.addEventListener('dragover', (e) => { e.preventDefault(); row.classList.add('drag-over'); });
+        row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
+        row.addEventListener('drop', (e) => {
+          e.preventDefault();
+          row.classList.remove('drag-over');
+          if (!draggedBlockId || draggedBlockId === block.id) return;
+          const fromIdx = page.blocks.findIndex(b => b.id === draggedBlockId);
+          const toIdx = page.blocks.findIndex(b => b.id === block.id);
+          if (fromIdx < 0 || toIdx < 0) return;
+          const [moved] = page.blocks.splice(fromIdx, 1);
+          page.blocks.splice(toIdx, 0, moved);
+          touchPage(page);
+          renderEditor();
+        });
+
+        // Controls
+        const controls = document.createElement('div');
+        controls.className = 'block-controls';
+
+        const addBtn = makeCtrl('+', 'Adicionar bloco abaixo', () => openSlashMenu(addBtn, block.id));
+        const upBtn = makeCtrl('↑', 'Mover para cima', () => {
+          if (idx === 0) return;
+          [page.blocks[idx - 1], page.blocks[idx]] = [page.blocks[idx], page.blocks[idx - 1]];
+          touchPage(page); renderEditor();
+        });
+        const downBtn = makeCtrl('↓', 'Mover para baixo', () => {
+          if (idx >= page.blocks.length - 1) return;
+          [page.blocks[idx + 1], page.blocks[idx]] = [page.blocks[idx], page.blocks[idx + 1]];
+          touchPage(page); renderEditor();
+        });
+        const dupBtn = makeCtrl('⧉', 'Duplicar', () => {
+          const clone = JSON.parse(JSON.stringify(block));
+          clone.id = uid();
+          page.blocks.splice(idx + 1, 0, clone);
+          touchPage(page); renderEditor();
+        });
+        const delBtn = makeCtrl('✕', 'Excluir bloco', () => {
+          page.blocks.splice(idx, 1);
+          if (page.blocks.length === 0) page.blocks.push({ id: uid(), type: 'text', content: '' });
+          touchPage(page); renderEditor();
+        });
+
+        controls.append(addBtn, upBtn, downBtn, dupBtn, delBtn);
+        row.appendChild(controls);
+
+        // Content Wrapper
+        const contentWrap = document.createElement('div');
+        contentWrap.className = 'flex-1 min-w-0';
+
+        if (block.type === 'divider') {
+          contentWrap.innerHTML = `<div class="my-3 h-px w-full" style="background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.6), transparent);"></div>`;
+        } else if (block.type === 'kanban') {
+          contentWrap.appendChild(createKanbanElement(page, block));
+        } else if (block.type === 'toggle') {
+          const box = document.createElement('div');
+          box.className = 'rounded-xl border border-white/10 bg-white/[0.03] p-2.5';
+          const header = document.createElement('div');
+          header.className = 'flex items-center gap-2';
+          const arrow = document.createElement('button');
+          arrow.className = 'text-xs accent-text font-bold px-1';
+          arrow.textContent = block.open ? '▾' : '▸';
+          arrow.onclick = () => { block.open = !block.open; touchPage(page); renderEditor(); };
+          const titleEd = createEditable(page, block, 'content', 'Título do bloco recolhível...', 'font-semibold text-sm');
+          header.append(arrow, titleEd);
+          box.appendChild(header);
+          if (block.open) {
+            const det = createEditable(page, block, 'details', 'Escreva os detalhes aqui...', 'mt-2 pl-6 text-sm text-slate-300');
+            box.appendChild(det);
+          }
+          contentWrap.appendChild(box);
+        } else {
+          const flex = document.createElement('div');
+          flex.className = 'flex items-start gap-2.5';
+
+          if (block.type === 'bullet') {
+            flex.innerHTML = `<span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style="background: var(--accent);"></span>`;
+          } else if (block.type === 'numbered') {
+            flex.innerHTML = `<span class="font-mono text-xs pt-1 accent-text shrink-0 w-4">${numIndex}.</span>`;
+          } else if (block.type === 'todo') {
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = !!block.checked;
+            cb.className = 'mt-1.5 h-4 w-4 shrink-0 cursor-pointer accent-emerald-400';
+            cb.onchange = () => { block.checked = cb.checked; touchPage(page); renderEditor(); };
+            flex.appendChild(cb);
+          } else if (block.type === 'callout') {
+            flex.className = 'flex items-start gap-3 rounded-xl border border-white/15 p-3.5 glass-btn !transform-none !shadow-none';
+            flex.style.borderLeft = '3px solid var(--accent)';
+            flex.innerHTML = `<span class="text-lg shrink-0">⚡</span>`;
+          } else if (block.type === 'quote') {
+            flex.className = 'border-l-2 pl-4 py-1 italic text-slate-300';
+            flex.style.borderColor = 'var(--accent)';
+          } else if (block.type === 'code') {
+            flex.className = 'rounded-xl border border-white/10 bg-black/55 p-3.5 font-mono text-xs text-emerald-300 overflow-x-auto';
+          }
+
+          let styleCls = 'text-sm leading-relaxed text-slate-100';
+          let placeholder = 'Digite "/" para comandos...';
+          if (block.type === 'h1') { styleCls = 'text-2xl sm:text-3xl font-bold tracking-tight text-white mt-2'; placeholder = 'Título 1'; }
+          if (block.type === 'h2') { styleCls = 'text-xl sm:text-2xl font-bold tracking-tight text-white mt-1.5'; placeholder = 'Título 2'; }
+          if (block.type === 'h3') { styleCls = 'text-lg font-semibold text-white mt-1'; placeholder = 'Título 3'; }
+          if (block.type === 'todo' && block.checked) styleCls += ' todo-checked';
+
+          const ed = createEditable(page, block, 'content', placeholder, styleCls);
+          flex.appendChild(ed);
+          contentWrap.appendChild(flex);
+        }
+
+        row.appendChild(contentWrap);
+        return row;
+      }
+
+      function createEditable(page, block, field, placeholder, cls) {
+        const div = document.createElement('div');
+        div.contentEditable = true;
+        div.className = `editable ${cls}`;
+        div.dataset.placeholder = placeholder;
+        div.innerText = block[field] || '';
+
+        div.addEventListener('input', () => {
+          block[field] = div.innerText;
+          if (field === 'content' && div.innerText.trim() === '/') {
+            openSlashMenu(div, block.id);
+          }
+          touchPage(page);
+          updateMetrics(page);
+        });
+
+        div.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey && block.type !== 'code' && field === 'content') {
+            e.preventDefault();
+            const idx = page.blocks.findIndex(b => b.id === block.id);
+            const nextType = ['bullet', 'numbered', 'todo'].includes(block.type) ? block.type : 'text';
+            const newBlock = { id: uid(), type: nextType, content: '' };
+            page.blocks.splice(idx + 1, 0, newBlock);
+            touchPage(page);
+            renderEditor();
+            setTimeout(() => {
+              const target = document.querySelector(`[data-block-id="${newBlock.id}"] .editable`);
+              if (target) target.focus();
+            }, 10);
+          } else if (e.key === 'Backspace' && div.innerText === '' && field === 'content' && page.blocks.length > 1) {
+            e.preventDefault();
+            const idx = page.blocks.findIndex(b => b.id === block.id);
+            page.blocks.splice(idx, 1);
+            touchPage(page);
+            renderEditor();
+            const prev = page.blocks[Math.max(0, idx - 1)];
+            setTimeout(() => {
+              const target = document.querySelector(`[data-block-id="${prev.id}"] .editable`);
+              if (target) target.focus();
+            }, 10);
+          }
+        });
+
+        return div;
+      }
+
+      function createKanbanElement(page, block) {
+        if (!block.columns) block.columns = { todo: [], doing: [], done: [] };
+        const wrap = document.createElement('div');
+        wrap.className = 'grid grid-cols-1 sm:grid-cols-3 gap-3 my-2';
+        const defs = [
+          { key: 'todo', label: 'A Fazer', color: '#facc15' },
+          { key: 'doing', label: 'Em Progresso', color: '#00d4ff' },
+          { key: 'done', label: 'Concluído', color: '#00ff9d' }
+        ];
+
+        defs.forEach((col, cIdx) => {
+          const cardCol = document.createElement('div');
+          cardCol.className = 'rounded-xl border border-white/10 bg-black/25 p-3 flex flex-col gap-2';
+          cardCol.innerHTML = `<div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider">
+            <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full" style="background:${col.color}"></span>${col.label}</span>
+            <span class="font-mono text-slate-400">${block.columns[col.key].length}</span>
+          </div>`;
+
+          block.columns[col.key].forEach((item, iIdx) => {
+            const c = document.createElement('div');
+            c.className = 'rounded-lg border border-white/10 bg-white/[0.04] p-2 text-xs flex flex-col gap-1.5';
+            const txt = document.createElement('div');
+            txt.textContent = item.text;
+            const btns = document.createElement('div');
+            btns.className = 'flex items-center justify-end gap-1';
+            if (cIdx > 0) {
+              const prevKey = defs[cIdx - 1].key;
+              btns.appendChild(makeCtrl('←', 'Mover esquerda', () => {
+                block.columns[col.key].splice(iIdx, 1);
+                block.columns[prevKey].push(item);
+                touchPage(page); renderEditor();
+              }));
+            }
+            if (cIdx < 2) {
+              const nextKey = defs[cIdx + 1].key;
+              btns.appendChild(makeCtrl('→', 'Mover direita', () => {
+                block.columns[col.key].splice(iIdx, 1);
+                block.columns[nextKey].push(item);
+                touchPage(page); renderEditor();
+              }));
+            }
+            btns.appendChild(makeCtrl('×', 'Remover card', () => {
+              block.columns[col.key].splice(iIdx, 1);
+              touchPage(page); renderEditor();
+            }));
+            c.append(txt, btns);
+            cardCol.appendChild(c);
+          });
+
+          const addInput = document.createElement('div');
+          addInput.className = 'flex gap-1 pt-1';
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.placeholder = '+ Nova tarefa';
+          inp.className = 'glass-input flex-1 px-2 py-1 text-[11px]';
+          const ok = document.createElement('button');
+          ok.className = 'glass-btn px-2 py-1 text-[11px]';
+          ok.textContent = '+';
+          const submit = () => {
+            const v = inp.value.trim();
+            if (!v) return;
+            block.columns[col.key].push({ id: uid(), text: v });
+            touchPage(page); renderEditor();
+          };
+          ok.onclick = submit;
+          inp.onkeydown = (e) => { if (e.key === 'Enter') submit(); };
+          addInput.append(inp, ok);
+          cardCol.appendChild(addInput);
+          wrap.appendChild(cardCol);
+        });
+        return wrap;
+      }
+
+      function makeCtrl(text, title, onClick) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ctrl-icon';
+        b.textContent = text;
+        b.title = title;
+        b.onclick = (e) => { e.stopPropagation(); onClick(); };
+        return b;
+      }
+
+      function openSlashMenu(anchorEl, blockId) {
+        slashTargetBlockId = blockId;
+        const menu = document.getElementById('slash-menu');
+        const items = document.getElementById('slash-items');
+        items.innerHTML = '';
+        BLOCK_TYPES.forEach(bt => {
+          const btn = document.createElement('button');
+          btn.className = 'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs hover:bg-white/10 transition-colors';
+          btn.innerHTML = `<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/10 bg-black/30 font-mono text-xs accent-text">${bt.icon}</span>
+            <div class="min-w-0"><div class="font-medium text-white">${bt.label}</div><div class="text-[10px] text-slate-400">${bt.desc}</div></div>`;
+          btn.onclick = () => {
+            const page = getActivePage();
+            const idx = page.blocks.findIndex(b => b.id === slashTargetBlockId);
+            const newBlock = { id: uid(), type: bt.type, content: '', open: true };
+            if (bt.type === 'kanban') newBlock.columns = { todo: [], doing: [], done: [] };
+            if (idx >= 0) {
+              if ((page.blocks[idx].content || '').trim() === '/') page.blocks[idx] = newBlock;
+              else page.blocks.splice(idx + 1, 0, newBlock);
+            } else {
+              page.blocks.push(newBlock);
+            }
+            touchPage(page);
+            hideSlashMenu();
+            renderEditor();
+          };
+          items.appendChild(btn);
+        });
+
+        const rect = anchorEl.getBoundingClientRect();
+        menu.style.left = Math.min(rect.left, window.innerWidth - 270) + 'px';
+        menu.style.top = Math.min(rect.bottom + 6, window.innerHeight - 330) + 'px';
+        menu.classList.remove('hidden');
+      }
+
+      function hideSlashMenu() {
+        document.getElementById('slash-menu').classList.add('hidden');
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+      }
+
+      function downloadFile(filename, content, type) {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function exportMarkdown(page) {
+        const lines = [`# ${page.icon || ''} ${page.title}`, ''];
+        page.blocks.forEach(b => {
+          if (b.type === 'h1') lines.push(`# ${b.content}`);
+          else if (b.type === 'h2') lines.push(`## ${b.content}`);
+          else if (b.type === 'h3') lines.push(`### ${b.content}`);
+          else if (b.type === 'bullet') lines.push(`- ${b.content}`);
+          else if (b.type === 'numbered') lines.push(`1. ${b.content}`);
+          else if (b.type === 'todo') lines.push(`- [${b.checked ? 'x' : ' '}] ${b.content}`);
+          else if (b.type === 'quote') lines.push(`> ${b.content}`);
+          else if (b.type === 'callout') lines.push(`> ⚡ **Destaque:** ${b.content}`);
+          else if (b.type === 'code') lines.push('```\n' + (b.content || '') + '\n```');
+          else if (b.type === 'divider') lines.push('---');
+          else if (b.type === 'toggle') lines.push(`<details><summary>${b.content}</summary>\n\n${b.details || ''}\n</details>`);
+          else if (b.content) lines.push(b.content);
+          lines.push('');
+        });
+        downloadFile(`${(page.title || 'nota').toLowerCase().replace(/\s+/g, '-')}.md`, lines.join('\n'), 'text/markdown');
+        toast('Exportado em Markdown (.md)');
+      }
+
+      // Studio UI Builders
+      function initStudio() {
+        const presetWrap = document.getElementById('studio-presets');
+        Object.entries(THEME_PRESETS).forEach(([name, cfg]) => {
+          const b = document.createElement('button');
+          b.className = 'glass-btn px-2.5 py-2 text-xs font-medium';
+          b.textContent = name;
+          b.onclick = () => { theme = { ...cfg }; applyTheme(); toast(`Preset "${name}" aplicado!`); };
+          presetWrap.appendChild(b);
+        });
+
+        const accents = ['#3b82f6', '#60a5fa', '#00d4ff', '#00ff9d', '#a855f7', '#f43f5e'];
+        const swatchWrap = document.getElementById('accent-swatches');
+        accents.forEach(hex => {
+          const b = document.createElement('button');
+          b.className = 'h-7 w-7 rounded-full border border-white/25 cursor-pointer transition-transform hover:scale-110';
+          b.style.background = hex;
+          b.style.boxShadow = `0 0 12px ${hex}66`;
+          b.onclick = () => { theme.accent = hex; applyTheme(); };
+          swatchWrap.appendChild(b);
+        });
+
+        const bgWrap = document.getElementById('bg-presets');
+        BG_PRESETS.forEach(p => {
+          const b = document.createElement('button');
+          b.className = 'glass-btn px-2.5 py-2 text-[11px]';
+          b.textContent = p.name;
+          b.onclick = () => { theme.bgMode = 'preset'; theme.bgPreset = p.id; applyTheme(); };
+          bgWrap.appendChild(b);
+        });
+
+        const tints = [
+          { label: 'Preto', hex: '#0e121c' },
+          { label: 'Gelo', hex: '#e2e8f0' },
+          { label: 'Ciano', hex: '#082f49' },
+          { label: 'Verde', hex: '#052e16' },
+          { label: 'Roxo', hex: '#2e1065' }
+        ];
+        const tintWrap = document.getElementById('tint-swatches');
+        tints.forEach(t => {
+          const b = document.createElement('button');
+          b.className = 'glass-btn px-2 py-1 text-[10px]';
+          b.textContent = t.label;
+          b.onclick = () => { theme.glassTint = t.hex; applyTheme(); };
+          tintWrap.appendChild(b);
+        });
+
+        const bindRange = (id, key, valId, suffix) => {
+          const el = document.getElementById(id);
+          el.oninput = () => {
+            theme[key] = Number(el.value);
+            document.getElementById(valId).textContent = el.value + suffix;
+            applyTheme();
+          };
+        };
+
+        bindRange('ctrl-bg-blur', 'bgBlur', 'val-bg-blur', 'px');
+        bindRange('ctrl-bg-dim', 'bgDim', 'val-bg-dim', '%');
+        bindRange('ctrl-glass-opacity', 'glassOpacity', 'val-glass-opacity', '%');
+        bindRange('ctrl-glass-blur', 'glassBlur', 'val-glass-blur', 'px');
+        bindRange('ctrl-border-opacity', 'borderOpacity', 'val-border-opacity', '%');
+        bindRange('ctrl-border-glow', 'borderGlow', 'val-border-glow', '%');
+        bindRange('ctrl-radius', 'radius', 'val-radius', 'px');
+        bindRange('ctrl-sidebar-opacity', 'sidebarOpacity', 'val-sidebar-opacity', '%');
+        bindRange('ctrl-editor-opacity', 'editorOpacity', 'val-editor-opacity', '%');
+        bindRange('ctrl-btn-opacity', 'btnOpacity', 'val-btn-opacity', '%');
+
+        document.getElementById('ctrl-accent-picker').oninput = (e) => { theme.accent = e.target.value; applyTheme(); };
+        document.getElementById('ctrl-glass-tint').oninput = (e) => { theme.glassTint = e.target.value; applyTheme(); };
+        document.getElementById('ctrl-bg-solid').oninput = (e) => { theme.bgMode = 'solid'; theme.bgSolid = e.target.value; applyTheme(); };
+        document.getElementById('btn-apply-bg-url').onclick = () => {
+          const url = document.getElementById('ctrl-bg-url').value.trim();
+          if (!url) return;
+          theme.bgMode = 'url';
+          theme.bgUrl = url;
+          applyTheme();
+          toast('Imagem de fundo aplicada!');
+        };
+
+        document.getElementById('btn-reset-theme').onclick = () => {
+          theme = { ...DEFAULT_THEME };
+          applyTheme();
+          toast('Visual resetado para o padrão.');
+        };
+      }
+
+      function syncStudioInputs() {
+        const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+        const txt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        set('ctrl-accent-picker', theme.accent);
+        set('ctrl-glass-tint', theme.glassTint);
+        set('ctrl-bg-solid', theme.bgSolid);
+        set('ctrl-bg-url', theme.bgUrl);
+        set('ctrl-bg-blur', theme.bgBlur); txt('val-bg-blur', theme.bgBlur + 'px');
+        set('ctrl-bg-dim', theme.bgDim); txt('val-bg-dim', theme.bgDim + '%');
+        set('ctrl-glass-opacity', theme.glassOpacity); txt('val-glass-opacity', theme.glassOpacity + '%');
+        set('ctrl-glass-blur', theme.glassBlur); txt('val-glass-blur', theme.glassBlur + 'px');
+        set('ctrl-border-opacity', theme.borderOpacity); txt('val-border-opacity', theme.borderOpacity + '%');
+        set('ctrl-border-glow', theme.borderGlow); txt('val-border-glow', theme.borderGlow + '%');
+        set('ctrl-radius', theme.radius); txt('val-radius', theme.radius + 'px');
+        set('ctrl-sidebar-opacity', theme.sidebarOpacity); txt('val-sidebar-opacity', theme.sidebarOpacity + '%');
+        set('ctrl-editor-opacity', theme.editorOpacity); txt('val-editor-opacity', theme.editorOpacity + '%');
+        set('ctrl-btn-opacity', theme.btnOpacity); txt('val-btn-opacity', theme.btnOpacity + '%');
+      }
+
+      function openStudio() {
+        document.getElementById('glass-studio').classList.remove('translate-x-full');
+        document.getElementById('studio-backdrop').classList.remove('hidden');
+      }
+
+      function closeStudio() {
+        document.getElementById('glass-studio').classList.add('translate-x-full');
+        document.getElementById('studio-backdrop').classList.add('hidden');
+      }
+
+      function openSearch() {
+        const modal = document.getElementById('search-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        const input = document.getElementById('search-input');
+        input.value = '';
+        input.focus();
+        renderSearchResults('');
+      }
+
+      function renderSearchResults(q) {
+        const wrap = document.getElementById('search-results');
+        wrap.innerHTML = '';
+        const term = q.trim().toLowerCase();
+        const matches = state.pages.filter(p => !p.deleted && (
+          !term ||
+          (p.title || '').toLowerCase().includes(term) ||
+          p.blocks.some(b => (b.content || '').toLowerCase().includes(term))
+        ));
+        if (matches.length === 0) {
+          wrap.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">Nenhuma página encontrada.</div>`;
+          return;
+        }
+        matches.forEach(p => {
+          const btn = document.createElement('button');
+          btn.className = 'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs hover:bg-white/10';
+          btn.innerHTML = `<span>${p.icon || '📄'}</span><span class="font-medium text-white truncate">${escapeHtml(p.title || 'Sem título')}</span>`;
+          btn.onclick = () => {
+            state.activePageId = p.id;
+            saveState();
+            renderAll();
+            document.getElementById('search-modal').classList.add('hidden');
+            document.getElementById('search-modal').classList.remove('flex');
+          };
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderTrash() {
+        const wrap = document.getElementById('trash-list');
+        wrap.innerHTML = '';
+        const items = state.pages.filter(p => p.deleted);
+        if (items.length === 0) {
+          wrap.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">A lixeira está vazia.</div>`;
+          return;
+        }
+        items.forEach(p => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-black/25 px-3 py-2 text-xs';
+          row.innerHTML = `<span class="truncate">${p.icon || '📄'} ${escapeHtml(p.title || 'Sem título')}</span>`;
+          const btns = document.createElement('div');
+          btns.className = 'flex gap-1.5 shrink-0';
+          const restore = document.createElement('button');
+          restore.className = 'glass-btn px-2 py-1 text-[10px]';
+          restore.textContent = 'Restaurar';
+          restore.onclick = () => { p.deleted = false; state.activePageId = p.id; saveState(); renderAll(); renderTrash(); toast('Página restaurada!'); };
+          const destroy = document.createElement('button');
+          destroy.className = 'glass-btn px-2 py-1 text-[10px] text-rose-300';
+          destroy.textContent = 'Excluir';
+          destroy.onclick = () => { state.pages = state.pages.filter(x => x.id !== p.id); saveState(); renderAll(); renderTrash(); };
+          btns.append(restore, destroy);
+          row.appendChild(btns);
+          wrap.appendChild(row);
+        });
+      }
+
+      // Wire Global Events
+      document.getElementById('btn-new-page').onclick = () => createPage(null);
+      document.getElementById('btn-open-studio-side').onclick = openStudio;
+      document.getElementById('btn-open-studio-top').onclick = openStudio;
+      document.getElementById('btn-close-studio').onclick = closeStudio;
+      document.getElementById('btn-done-studio').onclick = closeStudio;
+      document.getElementById('studio-backdrop').onclick = closeStudio;
+
+      document.getElementById('btn-collapse-sidebar').onclick = () => {
+        const sb = document.getElementById('sidebar');
+        sb.classList.add('hidden');
+        document.getElementById('btn-expand-sidebar').classList.remove('hidden');
+      };
+      document.getElementById('btn-expand-sidebar').onclick = () => {
+        const sb = document.getElementById('sidebar');
+        sb.classList.remove('hidden');
+        sb.classList.add('open');
+        document.getElementById('btn-expand-sidebar').classList.add('hidden');
+      };
+
+      document.getElementById('page-title-input').addEventListener('input', (e) => {
+        const p = getActivePage();
+        if (!p) return;
+        p.title = e.target.value;
+        touchPage(p);
+        renderSidebar();
+        document.getElementById('breadcrumb').innerHTML = `<span>${p.icon || '📄'}</span><span class="font-medium text-white truncate">${escapeHtml(p.title || 'Sem título')}</span>`;
+        updateMetrics(p);
+      });
+
+      document.getElementById('btn-toggle-fav').onclick = () => {
+        const p = getActivePage();
+        if (!p) return;
+        p.favorite = !p.favorite;
+        touchPage(p);
+        renderAll();
+      };
+
+      document.getElementById('btn-add-block-bottom').onclick = () => {
+        const p = getActivePage();
+        const nb = { id: uid(), type: 'text', content: '' };
+        p.blocks.push(nb);
+        touchPage(p);
+        renderEditor();
+        setTimeout(() => document.querySelector(`[data-block-id="${nb.id}"] .editable`)?.focus(), 10);
+      };
+
+      document.getElementById('btn-add-kanban-bottom').onclick = () => {
+        const p = getActivePage();
+        p.blocks.push({ id: uid(), type: 'kanban', columns: { todo: [], doing: [], done: [] } });
+        touchPage(p);
+        renderEditor();
+      };
+
+      // Inline formatting
+      document.querySelectorAll('[data-cmd]').forEach(btn => {
+        btn.onclick = () => document.execCommand(btn.dataset.cmd, false, null);
+      });
+      document.getElementById('btn-inline-code').onclick = () => {
+        const sel = window.getSelection();
+        if (!sel || !sel.rangeCount) return;
+        const text = sel.toString();
+        if (!text) return;
+        document.execCommand('insertHTML', false, `<code class="rounded bg-black/45 px-1.5 py-0.5 text-emerald-300 border border-white/10">${escapeHtml(text)}</code>`);
+      };
+
+      // Emoji picker
+      const emojiGrid = document.getElementById('emoji-grid');
+      EMOJIS.forEach(em => {
+        const b = document.createElement('button');
+        b.className = 'rounded-lg p-1 hover:bg-white/15';
+        b.textContent = em;
+        b.onclick = () => {
+          const p = getActivePage();
+          p.icon = em;
+          touchPage(p);
+          renderAll();
+          document.getElementById('emoji-popover').classList.add('hidden');
+        };
+        emojiGrid.appendChild(b);
+      });
+      document.getElementById('btn-emoji-picker').onclick = (e) => {
+        e.stopPropagation();
+        const pop = document.getElementById('emoji-popover');
+        const rect = e.currentTarget.getBoundingClientRect();
+        pop.style.left = Math.min(rect.left, window.innerWidth - 270) + 'px';
+        pop.style.top = (rect.bottom + 8) + 'px';
+        pop.classList.toggle('hidden');
+      };
+
+      // Cover modal
+      const coverPresetsWrap = document.getElementById('cover-presets');
+      COVER_PRESETS.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'h-16 rounded-xl border border-white/15 text-[11px] font-semibold text-white shadow-lg flex items-end p-2 hover:scale-[1.02] transition-transform';
+        b.style.background = c.css;
+        b.textContent = c.name;
+        b.onclick = () => {
+          const p = getActivePage();
+          p.cover = c.css;
+          p.showCover = true;
+          touchPage(p);
+          renderEditor();
+          document.getElementById('cover-modal').classList.add('hidden');
+          document.getElementById('cover-modal').classList.remove('flex');
+        };
+        coverPresetsWrap.appendChild(b);
+      });
+      document.getElementById('btn-change-cover').onclick = () => {
+        document.getElementById('cover-modal').classList.remove('hidden');
+        document.getElementById('cover-modal').classList.add('flex');
+      };
+      document.getElementById('btn-close-cover').onclick = () => {
+        document.getElementById('cover-modal').classList.add('hidden');
+        document.getElementById('cover-modal').classList.remove('flex');
+      };
+      document.getElementById('btn-apply-cover-url').onclick = () => {
+        const url = document.getElementById('cover-url-input').value.trim();
+        if (!url) return;
+        const p = getActivePage();
+        p.cover = `url("${url}") center/cover no-repeat`;
+        p.showCover = true;
+        touchPage(p);
+        renderEditor();
+        document.getElementById('cover-modal').classList.add('hidden');
+        document.getElementById('cover-modal').classList.remove('flex');
+      };
+      document.getElementById('btn-toggle-cover').onclick = () => {
+        const p = getActivePage();
+        p.showCover = false;
+        touchPage(p);
+        renderEditor();
+      };
+      document.getElementById('btn-show-cover-if-hidden').onclick = () => {
+        const p = getActivePage();
+        p.showCover = true;
+        touchPage(p);
+        renderEditor();
+      };
+
+      // Export dropdown
+      document.getElementById('btn-export-menu').onclick = (e) => {
+        e.stopPropagation();
+        document.getElementById('export-dropdown').classList.toggle('hidden');
+      };
+      document.querySelectorAll('[data-export]').forEach(btn => {
+        btn.onclick = () => {
+          const p = getActivePage();
+          if (btn.dataset.export === 'md') exportMarkdown(p);
+          else {
+            downloadFile(`${(p.title || 'nota').toLowerCase().replace(/\s+/g, '-')}.json`, JSON.stringify(p, null, 2), 'application/json');
+            toast('Exportado em JSON (.json)');
+          }
+          document.getElementById('export-dropdown').classList.add('hidden');
+        };
+      });
+
+      // Search & Trash modals
+      document.getElementById('btn-open-search').onclick = openSearch;
+      document.getElementById('btn-close-search').onclick = () => {
+        document.getElementById('search-modal').classList.add('hidden');
+        document.getElementById('search-modal').classList.remove('flex');
+      };
+      document.getElementById('search-input').oninput = (e) => renderSearchResults(e.target.value);
+
+      document.getElementById('btn-open-trash').onclick = () => {
+        renderTrash();
+        document.getElementById('trash-modal').classList.remove('hidden');
+        document.getElementById('trash-modal').classList.add('flex');
+      };
+      document.getElementById('btn-close-trash').onclick = () => {
+        document.getElementById('trash-modal').classList.add('hidden');
+        document.getElementById('trash-modal').classList.remove('flex');
+      };
+      document.getElementById('btn-empty-trash').onclick = () => {
+        state.pages = state.pages.filter(p => !p.deleted);
+        saveState();
+        renderAll();
+        renderTrash();
+        toast('Lixeira esvaziada.');
+      };
+
+      // Global shortcuts & outside clicks
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openSearch();
+        } else if (e.key === 'Escape') {
+          hideSlashMenu();
+          document.getElementById('emoji-popover').classList.add('hidden');
+          document.getElementById('export-dropdown').classList.add('hidden');
+          document.getElementById('search-modal').classList.add('hidden');
+          document.getElementById('search-modal').classList.remove('flex');
+          closeStudio();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#slash-menu') && !e.target.closest('.ctrl-icon')) hideSlashMenu();
+        if (!e.target.closest('#emoji-popover') && !e.target.closest('#btn-emoji-picker')) document.getElementById('emoji-popover').classList.add('hidden');
+        if (!e.target.closest('#export-dropdown') && !e.target.closest('#btn-export-menu')) document.getElementById('export-dropdown').classList.add('hidden');
+      });
+
+      // Boot
+      initStudio();
+      applyTheme();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
